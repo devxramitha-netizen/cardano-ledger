@@ -6,7 +6,7 @@
 {-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE TypeApplications #-}
 
-module Test.Cardano.Ledger.Conway.Imp.LedgersSpec (spec) where
+module Test.Cardano.Ledger.Conway.Imp.LedgersSpec (conwayOnlySpec) where
 
 import Cardano.Ledger.Alonzo.Scripts (eraLanguages)
 import Cardano.Ledger.Babbage.Core
@@ -25,10 +25,10 @@ import Test.Cardano.Ledger.Conway.ImpTest (ConwayEraImp)
 import Test.Cardano.Ledger.Imp.Common
 import Test.Cardano.Ledger.Plutus.Examples (purposeIsWellformedNoDatum)
 
-spec ::
+conwayOnlySpec ::
   forall era.
   ConwayEraImp era => SpecWith (ImpInit (LedgerSpec era))
-spec = describe "LEDGERS" $ do
+conwayOnlySpec = describe "LEDGERS" $ do
   it "BodyRefScriptsSizeTooBig" $ do
     lang <- elements $ eraLanguages @era
     plutusScript <- withSLanguage lang $ mkPlutusScript @era . purposeIsWellformedNoDatum

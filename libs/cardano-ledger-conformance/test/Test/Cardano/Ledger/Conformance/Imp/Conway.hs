@@ -66,7 +66,7 @@ spec = do
 
               ShelleyLEDGER.spec
               LEDGER.spec
-              LEDGERS.spec
+              LEDGERS.conwayOnlySpec
 
               MEMPOOL.spec
 

@@ -61,7 +61,6 @@ spec era = do
     GOV.spec
     GOVCERT.spec
     LEDGER.spec
-    LEDGERS.spec
     MEMPOOL.spec
     HARDFORK.spec
     RATIFY.spec
@@ -74,5 +73,6 @@ conwayOnlySpec :: Spec
 conwayOnlySpec = do
   describe "ConwayEra Specific" $ withImpInitEachEraVersion (Proxy @ConwayEra) $ do
     CERTS.conwayOnlySpec
+    LEDGERS.conwayOnlySpec
     SNAP.conwayOnlySpec
     UTXO.conwayOnlySpec
