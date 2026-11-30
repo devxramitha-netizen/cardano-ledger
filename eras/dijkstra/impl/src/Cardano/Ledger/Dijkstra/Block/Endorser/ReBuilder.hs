@@ -161,7 +161,13 @@ newtype EbReBuilderFinalizerError era
     EbReBuilderMissingTxsError (NonEmpty (SafeHash EraIndependentTx))
   deriving (Eq, Show, Generic)
 
-class EraEndorserBlockBuilder era => EraEndorserBlockReBuilder era where
+class
+  ( EraEndorserBlockBuilder era
+  , Eq (EbReBuilderTxError era)
+  , Show (EbReBuilderTxError era)
+  ) =>
+  EraEndorserBlockReBuilder era
+  where
   data EbReBuilderTxError era
 
   -- | Derives the initial state from the ledger state and the announced references.
@@ -192,6 +198,7 @@ class EraEndorserBlockBuilder era => EraEndorserBlockReBuilder era where
 instance EraEndorserBlockReBuilder DijkstraEra where
   newtype EbReBuilderTxError DijkstraEra
     = DijkstraEbReBuilderTxError (NonEmpty (DijkstraLedgerPredFailure DijkstraEra))
+    deriving (Eq, Show)
 
   mkInitEbReBuilderState = mkInitEbReBuilderStateDijkstra
 
